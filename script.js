@@ -97,9 +97,9 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             key: 'birthday', label: 'Birthday', folder: 'Birthday',
-            files: ['1.jpg', 'IMG_0528.jpg', 'IMG_0547.jpg', 'IMG_1059.jpg', 'IMG_1063.jpg',
-                    'IMG_1079.jpg', 'IMG_1091.jpg', 'IMG_1095.jpg', 'IMG_8613.jpg',
-                    'IMG_8673.jpg', 'IMG_8675.jpg', 'IMG_8806.jpg', 'IMG_8818.jpg']
+            files: ['1.jpg', 'IMG_8613.jpg', 'IMG_8673.jpg', 'IMG_8675.jpg', 'IMG_8806.jpg', 
+                    'IMG_8818.jpg', 'IMG_0528.jpg', 'IMG_0547.jpg', 'IMG_1059.jpg', 'IMG_1063.jpg',
+                    'IMG_1079.jpg', 'IMG_1091.jpg', 'IMG_1095.jpg']
         },
         {
             key: 'christening', label: 'Christening', folder: 'Christening',
