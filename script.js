@@ -205,7 +205,98 @@ document.addEventListener('DOMContentLoaded', () => {
 
         buildCovers();
     }
+    
+    // 4b. Recent Shots: shows the titles of your latest Facebook posts
+    const FEED_URL = '';   // paste your Google Apps Script web app URL here (between the quotes)
+    const FB_PAGE_LINK = 'https://www.facebook.com/profile.php?id=61568652497535';
+    const SHOW_FROM = '2026-11-24';   // never show posts older than this date
+    const MONTHS_TO_SHOW = 3;         // each post stays visible this many months
+    const MAX_SHOWN = 6;              // most cards to show
 
+    // Backup list: only used if FEED_URL is empty or the feed can't be reached.
+    // date format: 'YYYY-MM-DD' (leave '' if you don't know it)
+    const fallbackPosts = [
+        { title: 'MyPass Global Year-End Party 2026', date: '2026-11-24', link: FB_PAGE_LINK },
+        { title: "Carmente's 18th Birthday", date: '', link: FB_PAGE_LINK }
+    ];
+
+    const recentGrid = document.getElementById('recentGrid');
+
+    function showRecent(posts) {
+        const cutoff = new Date();
+        cutoff.setMonth(cutoff.getMonth() - MONTHS_TO_SHOW);
+        const from = new Date(SHOW_FROM + 'T00:00:00+08:00');
+
+        const list = posts
+            .filter(p => p.title)
+            .filter(p => {
+                if (!p.date) return true;
+                const d = new Date(p.date);
+                return d >= from && d >= cutoff;
+            })
+            .sort((a, b) => (a.date && b.date) ? new Date(b.date) - new Date(a.date) : 0)
+            .slice(0, MAX_SHOWN);
+
+        recentGrid.innerHTML = '';
+
+        if (!list.length) {
+            const msg = document.createElement('p');
+            msg.className = 'text-sm text-gray-400 font-light';
+            msg.textContent = 'No new posts right now. Follow my Facebook page for the latest.';
+            recentGrid.appendChild(msg);
+            return;
+        }
+
+        list.forEach((post, i) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'reveal';
+            wrap.style.setProperty('--d', `${(i % 3) * 0.1}s`);
+
+            const card = document.createElement('a');
+            card.href = post.link || FB_PAGE_LINK;
+            card.target = '_blank';
+            card.rel = 'noopener';
+            card.className = 'group flex flex-col justify-between h-full min-h-[210px] bg-[#0c0c0c] border border-white/10 hover:border-white/30 p-7 transition-all duration-500 hover:-translate-y-1';
+
+            const top = document.createElement('div');
+            const meta = document.createElement('div');
+            meta.className = 'flex items-center gap-3 mb-5 text-gray-500';
+            meta.innerHTML = '<i class="fa-brands fa-facebook-f text-sm"></i>';
+            if (post.date) {
+                const when = document.createElement('span');
+                when.className = 'text-[10px] uppercase tracking-[0.25em]';
+                when.textContent = new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                meta.appendChild(when);
+            }
+            const title = document.createElement('h3');
+            title.className = 'font-serif text-2xl sm:text-[28px] font-semibold leading-snug';
+            title.textContent = post.title;   // textContent keeps odd characters in posts from breaking the page
+            top.appendChild(meta);
+            top.appendChild(title);
+
+            const cta = document.createElement('span');
+            cta.className = 'mt-8 inline-flex items-center gap-2 self-start text-[11px] uppercase tracking-[0.2em] text-white border-b border-white/40 pb-1 group-hover:border-white transition-colors';
+            cta.innerHTML = 'View post <i class="fa-solid fa-arrow-right text-[10px]"></i>';
+
+            card.appendChild(top);
+            card.appendChild(cta);
+            wrap.appendChild(card);
+            recentGrid.appendChild(wrap);
+            watchReveal(wrap);
+        });
+    }
+
+    if (recentGrid) {
+        if (FEED_URL) {
+            fetch(FEED_URL)
+                .then(r => r.json())
+                .then(d => showRecent(d && d.ok && Array.isArray(d.posts) ? d.posts : fallbackPosts))
+                .catch(() => showRecent(fallbackPosts));
+        } else {
+            showRecent(fallbackPosts);
+        }
+    }
+    
     // 5. Lightbox Album Viewer (smooth open, slide/fade between photos)
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
