@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             key: 'christening', label: 'Christening', folder: 'Christening',
-            files: ['IMG_6192.jpg', 'IMG_6292.jpg', 'IMG_6344.jpg', 'IMG_6375.jpg', 'IMG_6382.jpg', 
+            files: ['IMG_6292.jpg', 'IMG_6192.jpg', 'IMG_6344.jpg', 'IMG_6375.jpg', 'IMG_6382.jpg', 
                     'IMG_6389.jpg', '1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', 'IMG_2402.jpg',
                     'i.jpg', 'im.jpg']
         },
