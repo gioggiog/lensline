@@ -83,7 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             key: 'events', label: 'Events', folder: 'Events',
-            files: ['1.jpg', '2.jpg', 'IMG_9132.jpg', 'IMG_9261.jpg']
+            files: ['1.jpg', '2.jpg', 'IMG_9132.jpg', 'IMG_9261.jpg', 'IMG_3841.jpg',
+                   'IMG_3853.jpg', 'IMG_3871.jpg', 'IMG_3872.jpg', 'IMG_3942.jpg', 'IMG_4397.jpg']
         },
         {
             key: 'concert', label: 'Concert', folder: 'Concert',
